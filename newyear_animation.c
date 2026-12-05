@@ -1,13 +1,3 @@
-/*
- * ============================================================================
- *  CREATIVE NEW YEAR ASCII ANIMATION IN C
- *  Features:
- *    1. 3-Second Dynamic Countdown (3 -> 2 -> 1) using nested loops
- *    2. Multi-Stage Fireworks & Cross-Scrolling "HAPPY NEW YEAR" Banner
- *    3. Full-Face Blinking ASCII Portrait (Face appears, vanishes, reappears)
- * ============================================================================
- */
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -22,7 +12,7 @@
     #define CLEAR_SCREEN() printf("\033[H\033[J")
 #endif
 
-/* ANSI Escape Color Codes for Vibrant Terminal Display */
+
 #define RESET   "\033[0m"
 #define BOLD    "\033[1m"
 #define RED     "\033[31m"
@@ -33,14 +23,14 @@
 #define CYAN    "\033[36m"
 #define WHITE   "\033[37m"
 
-/* Helper function to print spaces using a loop */
+
 void printSpaces(int count) {
     for (int i = 0; i < count; i++) {
         putchar(' ');
     }
 }
 
-/* Helper function to print horizontal decorative border using loops */
+
 void printBorder(int width, char symbol, const char *color) {
     printf("%s", color);
     for (int i = 0; i < width; i++) {
@@ -49,12 +39,10 @@ void printBorder(int width, char symbol, const char *color) {
     printf("%s\n", RESET);
 }
 
-/* ============================================================================
- * STAGE 1: 3-SECOND COUNTDOWN ANIMATION (3... 2... 1...)
- * ============================================================================ */
+
 void runCountdown() {
     const char *digits[3][7] = {
-        /* Number 3 */
+        
         {
             "  .d8888b.  ",
             " d88P  Y88b ",
@@ -64,7 +52,7 @@ void runCountdown() {
             " 888    888 ",
             "  Y888888P  "
         },
-        /* Number 2 */
+        
         {
             "  .d8888b.  ",
             " d88P  Y88b ",
@@ -74,7 +62,7 @@ void runCountdown() {
             "  d88P\"     ",
             " d888888888 "
         },
-        /* Number 1 */
+        
         {
             "    d888    ",
             "   d8888    ",
@@ -88,9 +76,9 @@ void runCountdown() {
 
     const char *colors[3] = { RED, YELLOW, GREEN };
 
-    /* Outer loop runs 3 times (1 second per digit = 3 seconds total) */
+    
     for (int count = 0; count < 3; count++) {
-        /* Inner animation sub-frames per second (4 frames x 250ms = 1000ms) */
+       
         for (int pulse = 0; pulse < 4; pulse++) {
             CLEAR_SCREEN();
             printf("\n");
@@ -99,12 +87,10 @@ void runCountdown() {
             printBorder(64, '=', CYAN);
             printf("\n");
 
-            /* Pulsing star ring around the countdown digit */
             int indent = 25 + (pulse % 2 == 0 ? 0 : 1);
             printSpaces(indent - 4);
             printf("%s*  .  *  .  *  .  *%s\n\n", MAGENTA, RESET);
 
-            /* Loop through the 7 rows of the ASCII digit */
             for (int row = 0; row < 7; row++) {
                 printSpaces(indent);
                 printf("%s%s%s%s\n", BOLD, colors[count], digits[count][row], RESET);
@@ -114,7 +100,7 @@ void runCountdown() {
             printSpaces(indent - 4);
             printf("%s*  .  *  .  *  .  *%s\n\n", MAGENTA, RESET);
 
-            /* Progress bar for the current second using a loop */
+            
             printSpaces(18);
             printf("%s[", WHITE);
             for (int bar = 0; bar < 24; bar++) {
@@ -132,9 +118,7 @@ void runCountdown() {
     }
 }
 
-/* ============================================================================
- * STAGE 2: FIREWORKS + RUNNING "HAPPY NEW YEAR" FROM LEFT & RIGHT
- * ============================================================================ */
+
 void drawFireworkBurst(int frame, int leftCol, int rightCol) {
     int phase = frame % 5;
 
@@ -161,7 +145,6 @@ void drawFireworkBurst(int frame, int leftCol, int rightCol) {
 
         printSpaces(rightCol);
 
-        /* Second firework slightly offset in phase for variety */
         int phase2 = (frame + 2) % 5;
         if (phase2 == 0) {
             printf("%s   |   %s", CYAN, RESET);
@@ -198,7 +181,6 @@ void runFireworksAndBanners() {
         printf("\n");
         printBorder(width, '*', YELLOW);
 
-        /* Dynamic twinkling sky row using a loop */
         for (int col = 0; col < width; col++) {
             if ((col + f) % 11 == 0)      printf("%s*%s", YELLOW, RESET);
             else if ((col + f * 2) % 17 == 0) printf("%s+%s", CYAN, RESET);
@@ -207,22 +189,18 @@ void runFireworksAndBanners() {
         }
         printf("\n");
 
-        /* Animated dual fireworks */
         drawFireworkBurst(f, 10, 30);
         printf("\n");
 
-        /* Banner 1: Running from LEFT to RIGHT */
         int posLR = (f * 2) % (width - lenR);
         printSpaces(posLR);
         printf("%s%s%s%s\n\n", BOLD, GREEN, bannerRight, RESET);
 
-        /* Banner 2: Running from RIGHT to LEFT */
         int maxRL = width - lenL;
         int posRL = maxRL - ((f * 2) % maxRL);
         printSpaces(posRL);
         printf("%s%s%s%s\n\n", BOLD, CYAN, bannerLeft, RESET);
 
-        /* Ground sparkle line using loop */
         for (int col = 0; col < width; col++) {
             if ((col + f) % 6 == 0) printf("%s^%s", RED, RESET);
             else                    printf("%s~%s", YELLOW, RESET);
@@ -235,16 +213,8 @@ void runFireworksAndBanners() {
     }
 }
 
-/* ============================================================================
- * STAGE 3: BLINKING FACE ANIMATION (ENTIRE FACE APPEARS, VANISHES, REAPPEARS)
- * ============================================================================ */
 void drawAsciiFace(int visible) {
     const char *face[] = {
-        "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@&&##B#########&@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@",
-        "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@&&#BBBB###&&&&&&&&##&&&&&&&@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@",
-        "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@&##BBGGB##&&&&&&&&&&&&&&############&&&@@@@@@@@@@@@@@@@@@@@@@@@@@@@",
-        "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@&####BBBB##&###&&&&&&&&&&&&&&&&&&&&###BBBBB#&@@@@@@@@@@@@@@@@@@@@@@@@@",
-        "@@@@@@@@@@@@@@@@@@@@@@@@@@@&################&&&&&&&&&&&&&&&&&&&&&&###BBGGGPG#@@@@@@@@@@@@@@@@@@@@@@@",
         "@@@@@@@@@@@@@@@@@@@@@@@@@&&##&&##B####BGBB#&&&&&&&&&&&&&&&&&&&&&&&###BBGGGGPPG#@@@@@@@@@@@@@@@@@@@@@",
         "@@@@@@@@@@@@@@@@@@@@@@@&&#&&&#BBGGBBGPGBB&&&&&&#&&##&##&&&&&&&&&#&&###BP5GGGGGB#&@@@@@@@@@@@@@@@@@@@",
         "@@@@@@@@@@@@@@@@@@@@@&&#&&&&BGGBGBGGPGB#&&&&&&&&&&##&&&&&&&##&&&&###BBBGPPPGPGB#&&@@@@@@@@@@@@@@@@@@",
@@ -290,19 +260,7 @@ void drawAsciiFace(int visible) {
         "@&###&####&###&&####&####&&##&&&&&&&&&&B##B#####&&&#&#&&&#####BBBGB&@&&&&&&&###&&&&&&&&&&&&&&&&&&&&&",
         "######&##&###&&&&###&&##&#&&&&&#&&&&&&&#PB#################BBBBGGB@@&&&&&&&&####&&&&&&&&&&&&&&&&&&&&",
         "#####&&#&&&&&&&&####&&#&&&&&&&&#&&&&&&&@BJJPB#########BBBBBBBBGPB&&&&&&&&&&&&#&&&&&&&&&&&&&&&&&&&&&&",
-        "######&&&&&&&&&&&&&&&&&&&&&&&&&#&&&&&&&&&#Y!75B###BBBBBBBBGGG5YB&&&&&&&&&&#&&&&&&&&&&&&&&&&&&&&&&&&&",
-        "###&&&&&##&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&GJ!7YGBBBBBBBBGPYJP#&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&",
-        "###&&&&&&&#&&&&&&&&&&&&&&&&&&&&&#&&&&&###&&&&#PYJJY55P55YJJ5#&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&",
-        "###&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&#BGP5Y5PB#&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&",
-        "##&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&",
-        "##&&&&&&&&&&&&&&&&&&&&&&&&&&&@&&&&&&&&&&&&&&&&#&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&",
-        "&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&@&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&",
-        "&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&",
-        "&&&&&&&&&&&&&&&&&&&&&&&&&&&&&#&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&",
-        "&&&&&&&&&&&&&&&&&&&&&&&&&&GGB#&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&",
-        "&&&&&&&&&&&&&&&&&&&&&&&&&5?JG#&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&@&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&",
-        "&&&&&&&&&&&&&&&&&&&&&&&@#J?J5&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&@",
-        "&&&&&&&&&&&&&&&&&&&&&&&@#5JYPGPB#&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&"
+        "######&&&&&&&&&&&&&&&&&&&&&&&&&#&&&&&&&&&#Y!75B###BBBBBBBBGGG5YB&&&&&&&&&&#&&&&&&&&&&&&&&&&&&&&&&&&&"
     };
     int rows = sizeof(face) / sizeof(face[0]);
 
@@ -311,27 +269,18 @@ void drawAsciiFace(int visible) {
         if (visible) {
             printf("%s%s%s%s\n", BOLD, YELLOW, face[r], RESET);
         } else {
-            /* Entire face disappears, leaving empty space of exact height */
+            
             printf("                                  \n");
         }
     }
 }
 
 void runBlinkingFace() {
-    /*
-     * Timeline for the Blinking Face (1-second intervals):
-     *   Cycle 0 (0.0s - 1.0s): Face APPEARS
-     *   Cycle 1 (1.0s - 2.0s): Face DISAPPEARS (vanishes completely)
-     *   Cycle 2 (2.0s - 3.0s): Face REAPPEARS
-     *   Cycle 3 (3.0s - 4.0s): Face DISAPPEARS
-     *   Cycle 4 (4.0s - 5.0s): Face REAPPEARS (Final celebratory hold)
-     */
     int totalCycles = 5;
 
     for (int cycle = 0; cycle < totalCycles; cycle++) {
         int isFaceVisible = (cycle % 2 == 0) ? 1 : 0;
 
-        /* Sub-loop of 4 frames x 250ms = 1000ms (1 full second per state) */
         for (int sub = 0; sub < 4; sub++) {
             CLEAR_SCREEN();
             printf("\n");
@@ -340,7 +289,6 @@ void runBlinkingFace() {
             printBorder(64, '=', MAGENTA);
             printf("\n");
 
-            /* Render the entire face (visible or invisible) */
             drawAsciiFace(isFaceVisible);
 
             printf("\n");
@@ -360,17 +308,13 @@ void runBlinkingFace() {
     }
 }
 
-/* ============================================================================
- * MAIN ENTRY POINT
- * ============================================================================ */
+
 int main() {
-    /* Step 1: 3-Second Countdown */
+
     runCountdown();
 
-    /* Step 2: Fireworks + Left-to-Right & Right-to-Left Running Banners */
     runFireworksAndBanners();
 
-    /* Step 3: Full-Face Blinking ASCII Animation (1s Appear -> 1s Disappear -> 1s Reappear) */
     runBlinkingFace();
 
     printf("\n%s%sCelebration Complete! Wishing you a fantastic New Year!%s\n\n", BOLD, YELLOW, RESET);
