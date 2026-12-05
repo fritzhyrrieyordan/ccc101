@@ -1,17 +1,17 @@
 #include "stdio.h"
 
-int main() {
-    
-    float yordan, fritzhyrrie;
+void main() {
+    int fritzhyrrie;
+    float yordan;
 
-    printf("Enter first number: ");
-    scanf("%f", &yordan);
+    printf("Enter two numbers: (int float) ");
+    scanf("%i %f", &fritzhyrrie);
 
-    printf("Enter second number: ");
-    scanf("%f", &fritzhyrrie);
+    if (fritzhyrrie > 0) printf("%i is positive.\n", fritzhyrrie);
+    else if (fritzhyrrie < 0) printf("%i is negative.\n", fritzhyrrie);
+    else printf("%i is neutral.\n", fritzhyrrie);
 
-    float sum = yordan + fritzhyrrie;
-    printf("sum: %.2f", sum);
-
-    return 0;
+    if (yordan > 0) printf("%f is positive.\n", yordan);
+    else if (yordan < 0) printf("%f is negative.\n", yordan);
+    else printf("%f is neutral.\n", yordan);
 }
