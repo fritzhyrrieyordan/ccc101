@@ -13,5 +13,4 @@ int main() {
     float sum = yordan + fritzhyrrie;
     printf("sum: %.2f", sum);
 
-    return 0;
 }
